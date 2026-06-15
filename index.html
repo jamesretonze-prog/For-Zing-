@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Zing!</title>
+    <style>
+        :root {
+            --bg-color: #fcf8f7;
+            --card-bg: #ffffff;
+            --text-color: #4a3b32;
+            --accent-color: #d4a373;
+            --heart-color: #e07a5f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* 2x2 Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+            height: 80vh;
+            max-height: 700px;
+        }
+
+        .grid-item {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Grid 1: Our Song (Music Player) */
+        .music-box {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .music-icon {
+            font-size: 3.5rem;
+            cursor: pointer;
+            color: var(--accent-color);
+            transition: transform 0.2s ease;
+            animation: pulse 2s infinite alternate;
+        }
+
+        .music-icon.playing {
+            animation: spin 4s linear infinite;
+            color: var(--heart-color);
+        }
+
+        .music-box p {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Grid 2 & 3: Visual Imagery (Photos) */
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-box:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Grid 4: Love Letter */
+        .letter-box {
+            padding: 40px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .letter-box h3 {
+            font-weight: 400;
+            margin-bottom: 15px;
+            color: var(--heart-color);
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .letter-box p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #5c4d42;
+            white-space: pre-line;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 650px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                height: auto;
+                max-height: none;
+            }
+            .grid-item {
+                height: 350px;
+            }
+            .letter-box {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Happy Birthday, Zing</h1>
+        <p>For My Favorite Human</p>
+    </header>
+
+    <div class="grid-container">
+        
+        <!-- ITEM 1: OUR SONG -->
+        <div class="grid-item music-box">
+            <!-- Clickable icon to toggle background music -->
+            <div class="music-icon" id="musicBtn" onclick="toggleMusic()">🎵</div>
+            <p id="musicStatus">Tap to play our song</p>
+            
+            <!-- Replace the src URL with your direct audio link or YouTube audio stream link -->
+            <audio id="bgSong" loop>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+
+        <!-- ITEM 2: OUR PHOTO -->
+        <div class="grid-item image-box">
+            <img src="jayy.jpg" alt="Our Photo">
+        </div>
+
+        <!-- ITEM 3: VIRTUAL FLOWER -->
+        <div class="grid-item image-box">
+            <img src="flower.jpg" alt="Virtual Flower">
+        </div>
+
+        <!-- ITEM 4: LOVE LETTER -->
+        <div class="grid-item letter-box">
+            <h3>To Zing,</h3>
+            <p>
+                Happy Birthday to the most incredible person in my world. 
+
+                Every day with you is a gift, and even when we are miles apart, you hold my entire heart. I wanted to build this little corner of the internet just for you, to remind you of how much you are loved, celebrated, and cherished today and always.
+
+                Thank you for being you. Cheers to another beautiful year of your life!
+
+                With all my love,
+                [Your Name]
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        const song = document.getElementById('bgSong');
+        const btn = document.getElementById('musicBtn');
+        const statusText = document.getElementById('musicStatus');
+
+        function toggleMusic() {
+            if (song.paused) {
+                song.play();
+                btn.classList.add('playing');
+                btn.innerText = "❤️";
+                statusText.innerText = "Playing in background...";
+            } else {
+                song.pause();
+                btn.classList.remove('playing');
+                btn.innerText = "🎵";
+                statusText.innerText = "Music paused";
+            }
+        }
+    </script>
+
+</body>
+</html>
